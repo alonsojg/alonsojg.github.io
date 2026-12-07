@@ -1,348 +1,1945 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alonso - Portfolio (Generated at 1796645542)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
+        @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Montserrat:wght@400;500;600&display=swap');
 
-  <title>Resume - Start Bootstrap Theme</title>
+        :root {
+            /* Louvre Museum Theme - Dark Mode */
+            --bg-blackboard: #2a2620;
+            --bg-darker: #1f1b17;
+            --chalk-white: #f5f1ed;
+            --chalk-cream: #e8dfd7;
+            --chalk-green: #8b7355;
+            --chalk-yellow: #c9a961;
+            --chalk-light: #d4ccc3;
+            --text-primary: #f5f1ed;
+            --text-secondary: #a89f97;
+            --border-color: #c9a961;
+            --accent-green: #8b7355;
+            --accent-yellow: #c9a961;
+            --accent-burgundy: #6b3e3e;
+            --accent-gold: #d4af37;
+        }
 
-  <!-- Bootstrap core CSS -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        body.light-mode {
+            --bg-blackboard: #f5f1ed;
+            --bg-darker: #faf7f3;
+            --chalk-white: #2a2620;
+            --chalk-cream: #3a3530;
+            --chalk-green: #704d2f;
+            --chalk-yellow: #8b6914;
+            --chalk-light: #4a4540;
+            --text-primary: #2a2620;
+            --text-secondary: #666159;
+            --border-color: #c9a961;
+            --accent-green: #704d2f;
+            --accent-yellow: #8b6914;
+            --accent-burgundy: #8b4a4a;
+            --accent-gold: #c9a961;
+        }
 
-  <!-- Custom fonts for this template -->
-  <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet">
-  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--bg-blackboard);
+            background-image: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    rgba(255, 255, 255, 0.02) 4px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(255, 255, 255, 0.02) 2px,
+                    rgba(255, 255, 255, 0.02) 4px
+                );
+            color: var(--text-primary);
+            line-height: 1.6;
+            position: relative;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
 
-  <!-- Custom styles for this template -->
-  <link href="css/resume.min.css" rel="stylesheet">
+        body.light-mode {
+            background-image: 
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.01) 2px,
+                    rgba(0, 0, 0, 0.01) 4px
+                ),
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.01) 2px,
+                    rgba(0, 0, 0, 0.01) 4px
+                );
+        }
 
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(201, 169, 97, 0.03) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(201, 169, 97, 0.02) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        body.light-mode::before {
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(201, 169, 97, 0.02) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(201, 169, 97, 0.01) 0%, transparent 50%);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 
+                0 2px 4px rgba(255, 255, 255, 0.05),
+                0 0 10px rgba(201, 169, 97, 0.1);
+            transition: text-shadow 0.3s ease;
+        }
+
+        body.light-mode h1, body.light-mode h2, body.light-mode h3 {
+            text-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.05),
+                0 0 10px rgba(201, 169, 97, 0.05);
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(31, 27, 23, 0.9);
+            padding: 1.5rem 2rem;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode nav {
+            background-color: rgba(250, 247, 243, 0.95);
+            border-bottom-color: var(--border-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 
+                        inset 0 1px 0 rgba(0, 0, 0, 0.03);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--border-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a.active {
+            color: var(--accent-green);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-blackboard);
+            border-color: var(--accent-gold);
+        }
+
+        /* Main content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            margin: 4rem 0;
+            scroll-margin-top: 100px;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+        #hero {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-gold);
+        }
+
+        #hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-gold);
+            color: var(--bg-blackboard);
+            padding: 1rem 2rem;
+            border: 2px solid var(--accent-gold);
+            border-radius: 2px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(201, 169, 97, 0.2);
+        }
+
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: rgba(201, 169, 97, 0.08);
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 2px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(201, 169, 97, 0.12);
+            background: rgba(201, 169, 97, 0.12);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Tech Stack Section */
+        .tech-stack {
+            background: rgba(31, 27, 23, 0.5);
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 2px;
+            margin: 2rem 0;
+        }
+
+        body.light-mode .tech-stack {
+            background: rgba(250, 247, 243, 0.5);
+        }
+
+        .tech-category {
+            margin: 2rem 0;
+        }
+
+        .tech-category h3 {
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tech-item {
+            background: rgba(201, 169, 97, 0.15);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .tech-item:hover {
+            background: rgba(201, 169, 97, 0.3);
+            transform: scale(1.05);
+        }
+
+        .tech-item.selected {
+            background: var(--accent-gold);
+            color: var(--bg-blackboard);
+        }
+
+        /* Project Section */
+        #projects h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--accent-gold);
+        }
+
+        .search-filter {
+            margin-bottom: 2rem;
+        }
+
+        .search-and-sort {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            background: rgba(31, 27, 23, 0.6);
+            color: var(--text-primary);
+            border-radius: 3px;
+            font-family: 'Lora', serif;
+            transition: all 0.3s ease;
+        }
+
+        .sort-select {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-color);
+            background: rgba(31, 27, 23, 0.6);
+            color: var(--text-primary);
+            border-radius: 3px;
+            font-family: 'Lora', serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .sort-select:hover,
+        .sort-select:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+            box-shadow: 0 0 10px rgba(201, 169, 97, 0.2);
+        }
+
+        .sort-select option {
+            background: var(--bg-blackboard);
+            color: var(--text-primary);
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 0.5rem;
+            border: 2px solid var(--border-color);
+            border-radius: 3px;
+            padding: 0.25rem;
+            background: rgba(31, 27, 23, 0.3);
+        }
+
+        .view-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .view-btn:hover {
+            background: rgba(201, 169, 97, 0.1);
+        }
+
+        .view-btn.active {
+            background: rgba(201, 169, 97, 0.2);
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        body.light-mode .search-box,
+        body.light-mode .sort-select {
+            background: rgba(250, 247, 243, 0.7);
+            color: var(--text-primary);
+        }
+
+        .search-box::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(201, 169, 97, 0.2);
+        }
+
+        .filter-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .filter-tag {
+            background: rgba(201, 169, 97, 0.1);
+            border: 1px solid var(--accent-gold);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            background: var(--accent-gold);
+            color: var(--bg-blackboard);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .projects-timeline {
+            margin: 2rem 0;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .projects-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--accent-gold);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: auto;
+            width: calc(50% - 1.5rem);
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            width: calc(50% - 1.5rem);
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent-gold);
+            border: 3px solid var(--bg-blackboard);
+            border-radius: 50%;
+            top: 1rem;
+            z-index: 10;
+        }
+
+        .timeline-content {
+            background: rgba(31, 27, 23, 0.6);
+            border: 2px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(201, 169, 97, 0.15);
+            border-color: var(--accent-gold);
+        }
+
+        .timeline-content h3 {
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-date {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: 100%;
+                margin: 0;
+                text-align: left;
+            }
+
+            .projects-timeline::before {
+                left: 10px;
+            }
+
+            .timeline-dot {
+                left: 10px;
+            }
+        }
+
+        .project-card {
+            background: rgba(31, 27, 23, 0.6);
+            border: 2px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.light-mode .project-card {
+            background: rgba(250, 247, 243, 0.8);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(201, 169, 97, 0.15);
+            border-color: var(--accent-gold);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .project-header h3 {
+            color: var(--accent-gold);
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .project-category {
+            background: rgba(201, 169, 97, 0.15);
+            border: 1px solid var(--accent-gold);
+            padding: 0.35rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            white-space: nowrap;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .project-stats {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            padding: 1rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .project-stats .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .complexity-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-left: auto;
+        }
+
+        .complexity-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            min-width: 70px;
+        }
+
+        .complexity-meter {
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        .complexity-block {
+            width: 6px;
+            height: 12px;
+            background: rgba(201, 169, 97, 0.2);
+            border-radius: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .complexity-block.active {
+            background: var(--accent-gold);
+            height: 14px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            background: rgba(201, 169, 97, 0.1);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.75rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .project-links {
+            margin-top: auto;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            color: var(--accent-gold);
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--accent-gold);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            flex: 1;
+            text-align: center;
+        }
+
+        .project-links a:hover {
+            background: var(--accent-gold);
+            color: var(--bg-blackboard);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .project-modal {
+            background: var(--bg-darker);
+            border: 2px solid var(--border-color);
+            border-radius: 2px;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            margin: auto;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent-gold);
+            color: var(--bg-blackboard);
+            border-color: var(--accent-gold);
+        }
+
+        .modal-backdrop {
+            width: 100%;
+            height: 400px;
+            background: rgba(201, 169, 97, 0.03);
+            border: 2px dashed var(--border-color);
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            opacity: 0.15;
+        }
+
+        /* Article Section */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .article-card {
+            background: rgba(31, 27, 23, 0.6);
+            border: 2px solid var(--accent-gold);
+            padding: 1.5rem;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode .article-card {
+            background: rgba(250, 247, 243, 0.8);
+        }
+
+        .article-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(201, 169, 97, 0.15);
+        }
+
+        .article-card h3 {
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .article-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .article-tag {
+            background: rgba(201, 169, 97, 0.1);
+            padding: 0.3rem 0.6rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(31, 27, 23, 0.95);
+            border-top: 2px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 2;
+        }
+
+        body.light-mode footer {
+            background: rgba(250, 247, 243, 0.95);
+            border-top-color: var(--border-color);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(201, 169, 97, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(201, 169, 97, 0.6);
+            }
+        }
+
+        .pulsing {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .glowing {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        /* MTA Board Styles */
+        .mta-board-container {
+            background: #1a1a1a;
+            border: 3px solid #333;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .mta-station-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #333;
+            padding-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .mta-train-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #333;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .mta-train-row:last-child {
+            border-bottom: none;
+        }
+
+        .mta-line {
+            width: 60px;
+            height: 60px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .mta-line.Q {
+            background: #FF6319;
+        }
+
+        .mta-line.N {
+            background: #FFCC00;
+            color: #000;
+        }
+
+        .mta-destination {
+            flex-grow: 1;
+            margin-left: 1rem;
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .mta-time {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: 1.2rem;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            #hero h1 {
+                font-size: 2rem;
+            }
+
+            .projects-grid,
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-card {
+                min-width: 150px;
+            }
+        }
+    </style>
 </head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#hero" class="nav-link active">Home</a></li>
+            <li><a href="#stats" class="nav-link">Stats</a></li>
+            <li><a href="#tech" class="nav-link">Tech Stack</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#articles" class="nav-link">Articles</a></li>
+            <li><button class="theme-toggle" id="themeToggle">🌙 Dark</button></li>
+        </ul>
+    </nav>
 
-<body id="page-top">
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1>Welcome</h1>
+            <p>I am a software engineer consultant. While I work in data engineering and AI development projects, you'll find here some of my passion projects and research work. I'm also attaching articles related to my interests that are worth noting.</p>
+            <a href="#projects" class="cta-button">View My Work</a>
+        </section>
 
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-    <a class="navbar-brand js-scroll-trigger" href="#page-top">
-      <!-- <span class="d-block d-lg-none">Alonso Gutierrez</span> -->
-      <span class="d-none d-lg-block">
-        <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="img/profile.jpg" alt="">
-      </span>
-    </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#about">About</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#experience">Experience</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#education">Education</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#skills">Skills</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#interests">Interests</a>
-        </li>
-        <!-- <li class="nav-item">
-          <a class="nav-link js-scroll-trigger" href="#awards">Awards</a>
-        </li> -->
-      </ul>
+        <!-- Stats Section -->
+        <section id="stats">
+            <h2>━ Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="6">0</div>
+                    <div class="stat-label">Languages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="15">0</div>
+                    <div class="stat-label">Technologies</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" data-target="5">0</div>
+                    <div class="stat-label">Years Exp.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Section -->
+        <section id="tech">
+            <h2>━ Tech Stack</h2>
+            <div class="tech-stack">
+                <div class="tech-category">
+                    <h3>Languages</h3>
+                    <div class="tech-items">
+                        <div class="tech-item" data-category="language">Python</div>
+                        <div class="tech-item" data-category="language">JavaScript</div>
+                        <div class="tech-item" data-category="language">TypeScript</div>
+                        <div class="tech-item" data-category="language">SQL</div>
+                        <div class="tech-item" data-category="language">Go</div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>Frameworks & Libraries</h3>
+                    <div class="tech-items">
+                        <div class="tech-item" data-category="framework">PyTorch</div>
+                        <div class="tech-item" data-category="framework">TensorFlow</div>
+                        <div class="tech-item" data-category="framework">FastAPI</div>
+                        <div class="tech-item" data-category="framework">React</div>
+                        <div class="tech-item" data-category="framework">Node.js</div>
+                        <div class="tech-item" data-category="framework">Express</div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>Tools & Platforms</h3>
+                    <div class="tech-items">
+                        <div class="tech-item" data-category="tool">Docker</div>
+                        <div class="tech-item" data-category="tool">Kubernetes</div>
+                        <div class="tech-item" data-category="tool">Git</div>
+                        <div class="tech-item" data-category="tool">PostgreSQL</div>
+                        <div class="tech-item" data-category="tool">Redis</div>
+                        <div class="tech-item" data-category="tool">AWS</div>
+                        <div class="tech-item" data-category="tool">CI/CD</div>
+                    </div>
+                </div>
+
+                <div class="tech-category">
+                    <h3>Specializations</h3>
+                    <div class="tech-items">
+                        <div class="tech-item" data-category="specialty">Machine Learning</div>
+                        <div class="tech-item" data-category="specialty">Data Engineering</div>
+                        <div class="tech-item" data-category="specialty">LLM Optimization</div>
+                        <div class="tech-item" data-category="specialty">System Design</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>━ Projects</h2>
+            
+            <div class="search-filter">
+                <div class="search-and-sort">
+                    <input type="text" class="search-box" id="searchBox" placeholder="Search projects...">
+                    <select class="sort-select" id="sortSelect">
+                        <option value="name">Sort by Name</option>
+                        <option value="date">Sort by Date</option>
+                        <option value="stars">Sort by Stars</option>
+                    </select>
+                    <div class="view-toggle">
+                        <button class="view-btn active" data-view="grid" title="Grid View">⊞</button>
+                        <button class="view-btn" data-view="timeline" title="Timeline View">≡</button>
+                    </div>
+                </div>
+                <div class="filter-tags">
+                    <span class="filter-tag active" data-filter="all">All</span>
+                    <span class="filter-tag" data-filter="rust">Rust</span>
+                    <span class="filter-tag" data-filter="python">Python</span>
+                    <span class="filter-tag" data-filter="ml">Machine Learning</span>
+                    <span class="filter-tag" data-filter="mathematics">Mathematics</span>
+                    <span class="filter-tag" data-filter="finance">Finance</span>
+                </div>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects will be populated here -->
+            </div>
+            
+            <div class="projects-timeline" id="projectsTimeline" style="display: none;">
+                <!-- Timeline will be populated here -->
+            </div>
+        </section>
+
+        <!-- Articles Section -->
+        <section id="articles">
+            <h2>━ Articles & Research</h2>
+            <div class="articles-grid" id="articlesGrid">
+                <!-- Articles will be populated here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for project details -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="project-modal">
+            <button class="modal-close" id="closeModal">✕</button>
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div id="modalContent"></div>
+        </div>
     </div>
-  </nav>
 
-  <div class="container-fluid p-0">
+    <footer>
+        <p>© 2024 Alonso. All rights reserved.</p>
+        <p>Built with clean code and mathematical precision.</p>
+    </footer>
 
-    <section class="resume-section p-3 p-lg-5 d-flex align-items-center" id="about">
-      <div class="w-100">
-        <h1 class="mb-0">Alonso
-          <span class="text-primary">Gutierrez</span>
-        </h1>
-        <div class="subheading mb-5">
-          <a href="mailto:alonsojgutierrez@outlook.com">alonsojgutierrez@outlook.com</a>
-        </div>
-        <p class="lead mb-5">Welcome!</p>
-        <div class="social-icons">
-          <a href="https://www.linkedin.com/in/alonso-gutierrez/">
-            <i class="fab fa-linkedin-in"></i>
-          </a>
-          <a href="https://www.github.com/alonsojg">
-            <i class="fab fa-github"></i>
-          </a><a href="Resume.pdf">
-            <i class="fas fa-download"></i>
-          </a>
-        </div>
-      </div>
-    </section>
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const preferredTheme = localStorage.getItem('theme') || 'dark';
+        
+        if (preferredTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeToggle.textContent = '☀️ Light';
+        }
 
-    <hr class="m-0">
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+            themeToggle.textContent = isLight ? '☀️ Light' : '🌙 Dark';
+        });
 
-    <section class="resume-section p-3 p-lg-5 d-flex justify-content-center" id="experience">
-      <div class="w-100">
+        // Smooth scrolling and active nav
+        document.querySelectorAll('a[href^="#"]:not(.project-link)').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                        
+                        document.querySelectorAll('nav a').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                    }
+                }
+            });
+        });
 
-        <h2 class="mb-5">Project and Work Experience</h2>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="https://github.com/alonsojg/SVMfromScratch.git">SVM from Scratch</a></h3>
-             <p>Python | Short but accurate dissection of the support vector machine algorithm.</p></div>
+        // Update active nav on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">Fall 2021</span>
-          </div>
-        </div>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="https://github.com/alonsojg/Numerical-Methods-Solution-of-Linear-Equations.git">Numerical-Methods-Solution-of-Linear-Equations</a></h3>
-             <p>Python | Dive into 5 variations of numerical methods to solve systems of linear equations.</p></div>
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">Spring 2020</span>
-          </div>
-        </div>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="https://github.com/alonsojg/Wrangle-OpenStreetMap-Data"> Wrangle OpenStreetMap Data</a></h3>
-             <p>Python, Sqlite and XML | Cleaning and processing of OSM data into MySql Database. Use of data auditing techniques to uncover mistakes in the data, such as XML tree parsing and Regex analysis.</p></div>
+        // Animated Counters
+        function animateCounter(element, target, duration = 1000) {
+            const start = 0;
+            const increment = target / (duration / 16);
+            let current = start;
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">March 2017</span>
-          </div>
-        </div>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="https://github.com/alonsojg/Identify-Fraud-from-Enron-Email">ML-Language Processing Enron Debacle Data</a></h3>
-              <p>Python | Interpreting of the Enron scandal based on the companies' email data dumps publicized after the commercial-titan’s fall. Utilizing Python 2.7’s natural language toolkit (nltk) module, along with tf-idf technique for vocabulary preprocessing. Enhanced search ML-classifier algorithms for machine learning, along with primary component analysis, stratified data shuffling, grid-searching and score-based model-selection.</p></div>
+            const counter = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(counter);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 16);
+        }
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">May 2017</span>
-          </div>
-        </div><div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="https://github.com/alonsojg/Data_Analysis_with_R">Analysis with R and Rstudio</a></h3>
-			  <p>R and RStudio | Auditing and cleaning of bank loan data for exploratory purposes in loan fraud. Use of R and RStudio for descriptive visualizations and simple statistics of this data’s features.</p></div>
+        // Start animations when section is visible
+        const observerOptions = {
+            threshold: 0.1
+        };
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">May 2017</span>
-          </div>
-        </div><div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="https://github.com/alonsojg/Visualizing_Gene_Expression">Visualizing Gene Expression</a></h3>
-			  <p>Python, d3.js, statical analysis | Using genomic microarray-testing in order to identify genetic markers in the disntinction between two common subtypes of Leukemia. Use of Machine Learning techniques such as PCA analysis and Data Scaling for the extraction of information from raw data.</p></div>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.id === 'stats') {
+                        document.querySelectorAll('.stat-number').forEach(stat => {
+                            const target = parseInt(stat.dataset.target);
+                            animateCounter(stat, target);
+                        });
+                        observer.unobserve(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">June 2017</span>
-          </div>
-        </div><div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="https://www.redhoodtech.com/Investigating_the_Titanic_Disaster/index.html">Investigating the Titanic Disaster</a></h3>
-			  <p>Jupyter Notebook, Python, Pandas, Numpy | Using Jupyter Notebooks to investigate the Titanic Disaster. The data is used to find some of the common characteristics amongst survivors. Pandas and Numpy modules were employed to process the data. Matplotlib and Seaborn modules were employed to illustrate information extracted.</p></div>
+        const statsSection = document.getElementById('stats');
+        if (statsSection) observer.observe(statsSection);
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">August 2017</span>
-          </div>
-        </div><div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0"><a href="#">Stock Value Predictions with Machine Learning</a></h3>
-			  <p>Python, Machine Learning techniques, Statical analysis | Using HTML-based pandas API requests to gather daily stock value data from Yahoo. Analyzing securities with statistics and optimized machine learning algorithms in order to predict future values using Python, Pandas and Numpy.</p></div>
+        // Projects Data - Live GitHub Integration
+        const projectsData = [
+            {
+                id: 'mugen',
+                name: 'Mugen',
+                description: 'Latest project - Rust implementation for mathematical computations.',
+                longDescription: 'A sophisticated Rust-based tool for advanced mathematical analysis and symbolic reasoning.',
+                tags: ['Rust', 'Mathematics', 'Systems'],
+                githubUrl: 'https://github.com/alonsojg/mugen',
+                filter: ['rust', 'mathematics'],
+                category: 'Mathematics',
+                stars: 0,
+                forks: 0,
+                date: '2026-10-25',
+                complexity: 'Advanced',
+                complexity_level: 4,
+                language: 'Rust',
+                isOriginal: true,
+                backdropContent: `
+                    <div style="font-size: 2rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0; font-family: monospace;">
+                            fn calculate(x: T) → Result&lt;Output, Error&gt; {<br>
+                            &nbsp;&nbsp;// Rust-powered mathematics<br>
+                            &nbsp;&nbsp;compute_advanced(x)<br>
+                            }
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'mta-cli',
+                name: 'MTA CLI',
+                description: 'Rust-based command-line tool for NYC subway information and route optimization.',
+                longDescription: 'A high-performance CLI application built in Rust that provides real-time MTA subway information, route planning, and arrival predictions.',
+                tags: ['Rust', 'CLI', 'Real-time Data'],
+                githubUrl: 'https://github.com/alonsojg/mta-cli',
+                filter: ['rust', 'cli'],
+                category: 'Developer Tools',
+                stars: 0,
+                forks: 0,
+                date: '2026-03-05',
+                complexity: 'Intermediate',
+                complexity_level: 3,
+                language: 'Rust',
+                isOriginal: true,
+                backdropContent: `
+                    <div style="font-size: 2rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0;">
+                            🚇 Atlantic Terminal<br>
+                            Q Line: 4 min ⏱️<br>
+                            N Line: 7 min ⏱️
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'atmosllm',
+                name: 'AtmosLLM',
+                description: 'AtmosLLM 70B inference with single 4GB GPU. Breakthrough in efficient LLM inference.',
+                longDescription: 'Revolutionary approach to running 70B parameter language models on resource-constrained hardware (4GB GPU). Demonstrates advanced optimization techniques and distributed computing concepts.',
+                tags: ['Python', 'Machine Learning', 'LLM', 'GPU Optimization'],
+                githubUrl: 'https://github.com/alonsojg/atmosllm',
+                filter: ['python', 'ml'],
+                category: 'Machine Learning',
+                stars: 0,
+                forks: 0,
+                date: '2026-06-14',
+                complexity: 'Expert',
+                complexity_level: 5,
+                language: 'Jupyter Notebook',
+                isOriginal: true,
+                backdropContent: `
+                    <div style="font-size: 1.5rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0;">
+                            Layer 1: Embedding [4096]<br>
+                            ⚡ Optimize ⚡<br>
+                            Layer 2-64: Transformer Blocks<br>
+                            ⚡ Compress ⚡<br>
+                            Output: [vocab_size]<br>
+                            <div style="margin-top: 1rem; font-size: 1.2rem;">📊 70B on 4GB GPU</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'visualizing-gene',
+                name: 'Visualizing Gene Expression',
+                description: 'ML-powered visualization of cancer gene expression patterns using modern illustration techniques.',
+                longDescription: 'Advanced machine learning project combining genetic data analysis with sophisticated visualization techniques to understand cancer biology through data illustration.',
+                tags: ['JavaScript', 'Machine Learning', 'Data Visualization', 'Biology'],
+                githubUrl: 'https://github.com/alonsojg/Visualizing_Gene_Expression',
+                filter: ['javascript', 'ml'],
+                category: 'Machine Learning',
+                stars: 0,
+                forks: 0,
+                date: '2022-07-11',
+                complexity: 'Expert',
+                complexity_level: 5,
+                language: 'JavaScript',
+                isOriginal: true,
+                backdropContent: `
+                    <div style="font-size: 1.5rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0;">
+                            🧬 Gene Expression Analysis<br>
+                            <div style="margin: 1rem 0;">
+                                Healthy: ═════════ 100%<br>
+                                Tumor:   ═════════ 85%<br>
+                                Mutant:  ═══════ 60%
+                            </div>
+                            ML Classification: 94.7% Accuracy
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'numerical-methods',
+                name: 'Numerical Methods',
+                description: 'Deep dive into 5 numerical methods for solving linear equation systems. Mathematical foundations.',
+                longDescription: 'Comprehensive exploration of numerical methods including Gaussian elimination, LU decomposition, Jacobi method, Gauss-Seidel method, and conjugate gradient.',
+                tags: ['Python', 'Mathematics', 'Numerical Analysis', 'Education'],
+                githubUrl: 'https://github.com/alonsojg/Numerical-Methods-Solution-of-Linear-Equations',
+                filter: ['python', 'mathematics'],
+                category: 'Mathematics',
+                stars: 0,
+                forks: 0,
+                date: '2021-12-21',
+                complexity: 'Advanced',
+                complexity_level: 4,
+                language: 'Jupyter Notebook',
+                isOriginal: true,
+                topics: ['linearequations', 'numericalmethods'],
+                backdropContent: `
+                    <div style="font-size: 1.3rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0; font-family: monospace;">
+                            Ax = b<br>
+                            ───────<br>
+                            1. Gaussian Elimination<br>
+                            2. LU Decomposition<br>
+                            3. Jacobi Method<br>
+                            4. Gauss-Seidel<br>
+                            5. Conjugate Gradient
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'svm-scratch',
+                name: 'SVM from Scratch',
+                description: 'Support Vector Machine implementation for Iris flower classification. ML fundamentals.',
+                longDescription: 'From-scratch implementation of the Support Vector Machine algorithm, demonstrating core machine learning concepts through the classic Iris dataset.',
+                tags: ['Python', 'Machine Learning', 'Classification', 'Education'],
+                githubUrl: 'https://github.com/alonsojg/SVMfromScratch',
+                filter: ['python', 'ml'],
+                category: 'Machine Learning',
+                stars: 0,
+                forks: 0,
+                date: '2021-12-21',
+                complexity: 'Intermediate',
+                complexity_level: 3,
+                language: 'Jupyter Notebook',
+                isOriginal: true,
+                backdropContent: `
+                    <div style="font-size: 1.5rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0;">
+                            🌸 Iris Classification<br>
+                            <div style="margin: 1rem 0; font-size: 1.1rem;">
+                                Setosa: ■■■■■ (50)<br>
+                                Versicolor: ■■■■■ (50)<br>
+                                Virginica: ■■■■■ (50)
+                            </div>
+                            Accuracy: 97.3%
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'investment-calc',
+                name: 'Investment Calculator',
+                description: '401(k) retirement planning tool with interactive financial forecasting and analysis.',
+                longDescription: 'Interactive financial planning tool that compares 401(k) contributions against independent investments, helping users understand long-term wealth building strategies.',
+                tags: ['Python', 'Finance', 'Interactive', 'Tools'],
+                githubUrl: 'https://github.com/alonsojg/Investment-Calculator',
+                filter: ['python', 'finance'],
+                category: 'Finance',
+                stars: 0,
+                forks: 0,
+                date: '2025-03-14',
+                complexity: 'Intermediate',
+                complexity_level: 3,
+                language: 'Python',
+                isOriginal: true,
+                backdropContent: `
+                    <div style="font-size: 1.5rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0;">
+                            💰 Retirement Forecast<br>
+                            <div style="margin: 1rem 0; font-size: 1.1rem;">
+                                401(k): $1,250,000<br>
+                                Independent: $980,000<br>
+                                Advantage: +$270,000
+                            </div>
+                            Year 30 (Age 59.5)
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'enron-fraud',
+                name: 'Enron Fraud Detection',
+                description: 'Data forensics project identifying key players in the 2001 Enron scandal using ML and NLP.',
+                longDescription: 'Advanced data forensics analysis using machine learning and natural language processing to identify and analyze the network of executives involved in the Enron fraud scandal.',
+                tags: ['Python', 'Machine Learning', 'Fraud Detection', 'NLP'],
+                githubUrl: 'https://github.com/alonsojg/Identify-Fraud-from-Enron-Email',
+                filter: ['python', 'ml'],
+                category: 'Data Science',
+                stars: 0,
+                forks: 1,
+                date: '2017-12-31',
+                complexity: 'Advanced',
+                complexity_level: 4,
+                language: 'Python',
+                isOriginal: true,
+                topics: ['fraud-detection', 'language-processing', 'machine-learning'],
+                backdropContent: `
+                    <div style="font-size: 1.5rem; color: var(--accent-gold); text-align: center;">
+                        <div style="margin: 2rem 0;">
+                            🔍 Fraud Network Analysis<br>
+                            <div style="margin: 1rem 0; font-size: 1rem;">
+                                Nodes: 146 executives<br>
+                                Connections: 2,847 emails<br>
+                                Clusters: 23 groups
+                            </div>
+                            ML Accuracy: 91.8%
+                        </div>
+                    </div>
+                `
+            }
+        ];
 
-          <div class="resume-date text-md-right">
-            <span class="text-primary">Ongoing</span>
-          </div>
-        </div>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0">Data/Senior Software Engineer</h3>
-           </div>
-            <div class="subheading mb-3">Capgemini America, New York NY, U.S.</div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">March 2022 - Present</span>
-          </div>
-        </div>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0">Data Engineer/Business Analyst</h3>
-           </div>
-            <div class="subheading mb-3">SEI, Oaks PA (remote), U.S.</div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">September 2022 - present</span>
-          </div>
-        </div>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0">Data Analyst</h3>
-          </div>
-          <div class="subheading mb-3">Freelance, FL (remote), U.S.</div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">March 2018 - March 2022</span>
-          </div>
-        </div>
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0">Surgery Scope Repair Technician</h3>
-           </div>
-            <div class="subheading mb-3">Proendoscopy, LLC., Sunrise FL, U.S.</div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">December 2015 - 2018</span>
-          </div>
-        </div>
+        // Articles Data
+        const articlesData = [
+            {
+                title: 'Transformer Models: A Review',
+                category: 'Machine Learning',
+                tags: ['ML', 'Deep Learning', 'NLP'],
+                link: 'https://scholar.google.com/scholar?q=transformer+models',
+                date: '2024'
+            },
+            {
+                title: 'Recent Advances in Efficient Inference',
+                category: 'Neural Networks',
+                tags: ['Optimization', 'Efficiency', 'Performance'],
+                link: 'https://scholar.google.com/scholar?q=efficient+neural+network+inference',
+                date: '2024'
+            },
+            {
+                title: 'Linear Algebra in Modern ML',
+                category: 'Mathematical Foundations',
+                tags: ['Math', 'Foundations', 'Linear Algebra'],
+                link: 'https://scholar.google.com/scholar?q=linear+algebra+machine+learning',
+                date: '2024'
+            }
+        ];
 
+        // Render Projects
+        function renderProjects(filter = 'all', search = '', sortBy = 'name') {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = '';
 
+            let filtered = projectsData.filter(project => {
+                const matchesSearch = project.name.toLowerCase().includes(search.toLowerCase()) ||
+                                    project.description.toLowerCase().includes(search.toLowerCase()) ||
+                                    project.longDescription.toLowerCase().includes(search.toLowerCase()) ||
+                                    project.category.toLowerCase().includes(search.toLowerCase());
+                const matchesFilter = filter === 'all' || project.filter.includes(filter);
+                return matchesSearch && matchesFilter;
+            });
 
-      </div>
+            // Sort projects
+            filtered.sort((a, b) => {
+                if (sortBy === 'name') {
+                    return a.name.localeCompare(b.name);
+                } else if (sortBy === 'date') {
+                    return new Date(b.date) - new Date(a.date);
+                } else if (sortBy === 'stars') {
+                    return b.stars - a.stars;
+                }
+                return 0;
+            });
 
-    </section>
+            filtered.forEach(project => {
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.dataset.project = project.id;
+                card.innerHTML = `
+                    <div class="project-header">
+                        <h3>${project.name}</h3>
+                        <span class="project-category">${project.category}</span>
+                    </div>
+                    <p>${project.description}</p>
+                    <div class="project-stats">
+                        <div class="stat">⭐ ${project.stars}</div>
+                        <div class="stat">🔀 ${project.forks}</div>
+                        <div class="stat" style="font-size: 0.85rem; color: var(--accent-gold);">📅 ${project.date.split('-').slice(0,2).join('-')}</div>
+                        <div class="complexity-bar">
+                            <span class="complexity-label">${project.complexity}</span>
+                            <div class="complexity-meter">
+                                ${Array(5).fill(0).map((_, i) => 
+                                    `<div class="complexity-block ${i < project.complexity_level ? 'active' : ''}"></div>`
+                                ).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-tags">
+                        ${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+                    </div>
+                    <div class="project-links">
+                        <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                        <a href="#" class="project-link" data-project-id="${project.id}">More Details</a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
 
-    <hr class="m-0">
+            // Add click handlers
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('project-link') || e.target.closest('.project-links')) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                    }
+                    const projectId = card.dataset.project;
+                    const project = projectsData.find(p => p.id === projectId);
+                    showProjectModal(project);
+                });
+            });
+        }
 
-    <section class="resume-section p-3 p-lg-5 d-flex align-items-center" id="education">
-      <div class="w-100">
-        <h2 class="mb-5">Education</h2>
+        // Render Articles
+        function renderArticles() {
+            const grid = document.getElementById('articlesGrid');
+            grid.innerHTML = '';
 
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0">Bachelor of Science, Mathematics</h3>
-            <div class="subheading mb-3">University of Central Florida</div>
-          </div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">January 2019 - December 2021</span>
-          </div>
-        </div>
+            articlesData.forEach(article => {
+                const card = document.createElement('div');
+                card.className = 'article-card';
+                card.innerHTML = `
+                    <h3>${article.title}</h3>
+                    <div class="article-meta">${article.category} • ${article.date}</div>
+                    <div class="article-tags">
+                        ${article.tags.map(tag => `<span class="article-tag">${tag}</span>`).join('')}
+                    </div>
+                    <a href="${article.link}" target="_blank" style="color: var(--accent-yellow); text-decoration: none;">Read on Google Scholar →</a>
+                `;
+                grid.appendChild(card);
+            });
+        }
 
+        // Search and Filter
+        const searchBox = document.getElementById('searchBox');
+        const sortSelect = document.getElementById('sortSelect');
+        const filterTags = document.querySelectorAll('.filter-tag');
+        let currentFilter = 'all';
+        let currentSort = 'name';
 
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between mb-5">
-          <div class="resume-content">
-            <h3 class="mb-0">Associate in Arts, Biomedical Engineering</h3>
-            <div class="subheading mb-3">Florida International University</div>
-            <p></p>
-          </div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">August 2012 – 2014</span>
-          </div>
-        </div>
+        searchBox.addEventListener('input', (e) => {
+            renderProjects(currentFilter, e.target.value, currentSort);
+        });
 
-        <div class="resume-item d-flex flex-column flex-md-row justify-content-between">
-          <div class="resume-content">
-            <h3 class="mb-0" href="https://www.udacity.com">Udacity</h3>
-            <div class="subheading mb-3">Data Analyst Nanodegree</div>
-          </div>
-          <div class="resume-date text-md-right">
-            <span class="text-primary">June 2017 - December 2017</span>
-          </div>
-        </div>
+        sortSelect.addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            renderProjects(currentFilter, searchBox.value, currentSort);
+        });
 
-      </div>
-    </section>
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                filterTags.forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                currentFilter = tag.dataset.filter;
+                renderProjects(currentFilter, searchBox.value, currentSort);
+            });
+        });
 
-    <hr class="m-0">
+        // Set first filter as active
+        filterTags[0].classList.add('active');
 
-    <section class="resume-section p-3 p-lg-5 d-flex align-items-center" id="skills">
-      <div class="w-100">
-        <h2 class="mb-5">Skills</h2>
+        // View Toggle
+        let currentView = 'grid';
+        const viewBtns = document.querySelectorAll('.view-btn');
+        const projectsGrid = document.getElementById('projectsGrid');
+        const projectsTimeline = document.getElementById('projectsTimeline');
 
-        <div class="subheading mb-3">Programming Languages &amp; Tools</div>
-        <ul class="list-inline dev-icons">
-          <li class="list-inline-item">
-            <i class="fab fa-python"></i>
-          </li>
-          <li class="list-inline-item">
-            <i class="fab fa-r-project"></i>
-          </li>
-          <li class="list-inline-item">
-            <i class="fab fa-js-square"></i>
-          </li>
-          <li class="list-inline-item">
-            <i class="fas fa-database"></i>
-          </li>
-          <li class="list-inline-item">
-            <i class="fab fa-html5"></i>
-          </li>
-          <li class="list-inline-item">
-            <i class="fab fa-linux"></i>
-          </li>
-          <li class="list-inline-item">
-            <i class="fab fa-git-alt"></i>
-          </li>
-        </ul>
+        viewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentView = btn.dataset.view;
+                viewBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
 
-        <div class="subheading mb-3">Others</div>
-        <ul class="fa-ul mb-0">
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            SQL and NoSQL
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            Python's Pandas, Numpy, SKlearn, and other Data, ML and AI Libraries
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            R
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            C++
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            Apache Spark, Hadoop and Hive
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            AWS and GCP <i>Cloud Computing and Platform design</i>
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            Databricks and Jupyter Notebooks <i>for Team-Collaborative Focused Work Environment</i>
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            MongoDB, MySQL, PostgresSQL and Apache Cassandra
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            Tableau, Power BI, Superset, d3.js and dimple.js <i>for Visualizations</i>
-          </li>
-          <li>
-            <i class="fa-li fa fa-check"></i>
-            Docker and Kubernetes <i>for Containerization and Container Management</i>
-          </li>
-        </ul>
-      </div>
-    </section>
+                if (currentView === 'grid') {
+                    projectsGrid.style.display = 'grid';
+                    projectsTimeline.style.display = 'none';
+                } else {
+                    projectsGrid.style.display = 'none';
+                    projectsTimeline.style.display = 'block';
+                    renderTimeline(currentFilter, searchBox.value, currentSort);
+                }
+            });
+        });
 
-    <hr class="m-0">
+        // Render Timeline
+        function renderTimeline(filter = 'all', search = '', sortBy = 'date') {
+            const timeline = document.getElementById('projectsTimeline');
+            timeline.innerHTML = '';
 
-    <section class="resume-section p-3 p-lg-5 d-flex align-items-center" id="interests">
-      <div class="w-100">
-        <h2 class="mb-5">Interests</h2>
-        <p>Apart from being a fan of data, I enjoy most of my time being outdoors with ocassional.</p>
-        <p class="mb-0">When forced indoors, I follow a number of sci-fi and fantasy genre movies and television shows. I also spend a large amount of my free time exploring the latest technology advancements in artificial intelligence, mathematics and quantum technology.</p>
-      </div>
-    </section>
+            let filtered = projectsData.filter(project => {
+                const matchesSearch = project.name.toLowerCase().includes(search.toLowerCase()) ||
+                                    project.description.toLowerCase().includes(search.toLowerCase()) ||
+                                    project.longDescription.toLowerCase().includes(search.toLowerCase()) ||
+                                    project.category.toLowerCase().includes(search.toLowerCase());
+                const matchesFilter = filter === 'all' || project.filter.includes(filter);
+                return matchesSearch && matchesFilter;
+            });
 
-    <hr class="m-0">
-</section>
+            // Sort for timeline
+            filtered.sort((a, b) => {
+                if (sortBy === 'date') {
+                    return new Date(b.date) - new Date(a.date);
+                } else if (sortBy === 'name') {
+                    return a.name.localeCompare(b.name);
+                } else if (sortBy === 'stars') {
+                    return b.stars - a.stars;
+                }
+                return 0;
+            });
 
-  </div>
+            filtered.forEach((project, index) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+                const dateObj = new Date(project.date);
+                const dateStr = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+                item.innerHTML = `
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content" data-project="${project.id}">
+                        <div class="timeline-date">📅 ${dateStr}</div>
+                        <h3>${project.name}</h3>
+                        <p>${project.description}</p>
+                        <div style="display: flex; gap: 1rem; justify-content: flex-${index % 2 === 0 ? 'end' : 'start'}; font-size: 0.85rem; color: var(--accent-gold); margin-top: 0.75rem;">
+                            <span>⭐ ${project.stars}</span>
+                            <span>🔀 ${project.forks}</span>
+                            <span>${project.complexity}</span>
+                            <span>💻 ${project.language}</span>
+                        </div>
+                    </div>
+                `;
+                timeline.appendChild(item);
+            });
 
-  <!-- Plugin JavaScript -->
-  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+            // Add click handlers for timeline
+            document.querySelectorAll('.timeline-content').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const projectId = item.dataset.project;
+                    const project = projectsData.find(p => p.id === projectId);
+                    showProjectModal(project);
+                });
+            });
+        }
 
-  <!-- Custom scripts for this template -->
-  <script src="js/resume.min.js"></script>
+        // Show Project Modal
+        function showProjectModal(project) {
+            const modal = document.getElementById('modalOverlay');
+            const content = document.getElementById('modalContent');
+            const backdrop = document.getElementById('modalBackdrop');
 
+            const dateObj = new Date(project.date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+
+            content.innerHTML = `
+                <div style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color);">
+                    <h2 style="color: var(--accent-gold); margin-bottom: 0.5rem;">${project.name}</h2>
+                    <div style="display: flex; gap: 2rem; font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                        <span>📅 ${formattedDate}</span>
+                        <span>💻 ${project.language}</span>
+                        <span>⭐ ${project.stars} stars</span>
+                        <span>🔀 ${project.forks} forks</span>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: var(--accent-gold); margin-bottom: 0.75rem; font-size: 1.1rem;">About This Project</h3>
+                    <p style="line-height: 1.8; color: var(--text-secondary); margin-bottom: 1rem;">${project.longDescription}</p>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: var(--accent-gold); margin-bottom: 0.75rem; font-size: 1.1rem;">Technical Details</h3>
+                    <div class="project-tags">
+                        ${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <h3 style="color: var(--accent-gold); margin-bottom: 0.75rem; font-size: 1.1rem;">Category & Complexity</h3>
+                    <div style="display: flex; gap: 2rem; align-items: center;">
+                        <div>
+                            <span style="color: var(--text-secondary);">Category:</span><br>
+                            <span style="color: var(--accent-gold); font-weight: bold;">${project.category}</span>
+                        </div>
+                        <div>
+                            <span style="color: var(--text-secondary);">Difficulty:</span><br>
+                            <div class="complexity-meter" style="gap: 0.5rem;">
+                                ${Array(5).fill(0).map((_, i) => 
+                                    `<div class="complexity-block ${i < project.complexity_level ? 'active' : ''}" style="width: 20px;"></div>`
+                                ).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-links" style="margin-top: 2rem;">
+                    <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" style="flex: 1;">View Repository</a>
+                    <a href="${project.githubUrl}/issues" target="_blank" rel="noopener noreferrer" style="flex: 1;">View Issues</a>
+                </div>
+            `;
+
+            backdrop.innerHTML = project.backdropContent || '';
+            modal.classList.add('active');
+        }
+
+        // Modal Close
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('modalOverlay').classList.remove('active');
+        });
+
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('modalOverlay')) {
+                document.getElementById('modalOverlay').classList.remove('active');
+            }
+        });
+
+        // Backdrop HTML Generator
+        function getBackdropHTML(projectId) {
+            if (projectId === 'mugen') {
+                return `
+                    <div style="text-align: center; font-size: 3.5rem; letter-spacing: 10px;">
+                        📐 ∫ ∑ ∞
+                    </div>
+                `;
+            } else if (projectId === 'airllm') {
+                return `
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem;">🤖 ⚡ 🧠</div>
+                        <div style="font-size: 1.2rem; margin-top: 1rem;">Neural Network Mathematics</div>
+                    </div>
+                `;
+            } else if (projectId === 'mta') {
+                return getMTABoard();
+            }
+            return '';
+        }
+
+        // MTA Board HTML
+        function getMTABoard() {
+            return `
+                <div class="mta-board-container">
+                    <div class="mta-station-name">Atlantic Av</div>
+                    <div class="mta-train-row">
+                        <div class="mta-line Q">Q</div>
+                        <div class="mta-destination">Brighton Beach</div>
+                        <div class="mta-time">2 min</div>
+                    </div>
+                    <div class="mta-train-row">
+                        <div class="mta-line N">N</div>
+                        <div class="mta-destination">Astoria-Ditmars</div>
+                        <div class="mta-time">5 min</div>
+                    </div>
+                    <div class="mta-train-row">
+                        <div class="mta-line Q">Q</div>
+                        <div class="mta-destination">Coney Island</div>
+                        <div class="mta-time">7 min</div>
+                    </div>
+                    <div class="mta-train-row">
+                        <div class="mta-line N">N</div>
+                        <div class="mta-destination">Times Square</div>
+                        <div class="mta-time">9 min</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // MTA Countdown
+        let mtaCountdownInterval = null;
+        const mtaInitialTimes = [
+            { line: 'Q', destination: 'Brighton Beach', minutes: 2 },
+            { line: 'N', destination: 'Astoria-Ditmars', minutes: 5 },
+            { line: 'Q', destination: 'Coney Island', minutes: 7 },
+            { line: 'N', destination: 'Times Square', minutes: 9 }
+        ];
+
+        function startMTACountdown() {
+            if (mtaCountdownInterval) clearInterval(mtaCountdownInterval);
+            
+            const startTime = Date.now();
+            mtaCountdownInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                
+                const timeElements = document.querySelectorAll('.mta-time');
+                timeElements.forEach((el, idx) => {
+                    if (idx < mtaInitialTimes.length) {
+                        const remaining = Math.max(1, mtaInitialTimes[idx].minutes - Math.floor(elapsed / 60));
+                        el.textContent = remaining + ' min';
+                        
+                        if (remaining === 1) {
+                            el.style.animation = 'pulse 0.5s infinite';
+                        } else {
+                            el.style.animation = 'none';
+                        }
+                    }
+                });
+                
+                if (elapsed > 540) {
+                    clearInterval(mtaCountdownInterval);
+                    mtaCountdownInterval = null;
+                }
+            }, 1000);
+        }
+
+        // Modal overlay click handler with MTA countdown
+        const modalOverlay = document.getElementById('modalOverlay');
+        const originalShowModal = showProjectModal;
+
+        window.showProjectModal = function(project) {
+            originalShowModal(project);
+            if (project.id === 'mta') {
+                setTimeout(() => startMTACountdown(), 100);
+            }
+        };
+
+        // Initial renders
+        renderProjects();
+        renderArticles();
+
+        // Keyboard Shortcuts
+        const keyboardShortcuts = {
+            '?': 'Show help',
+            'g': 'Toggle grid/timeline view',
+            '/': 'Focus search box',
+            'Escape': 'Close modal'
+        };
+
+        document.addEventListener('keydown', (e) => {
+            // Don't interfere if typing in an input
+            if (e.target.tagName === 'INPUT' && e.key !== 'Escape' && e.key !== '/') {
+                return;
+            }
+
+            if (e.key === '?') {
+                // Show keyboard shortcuts
+                const shortcuts = Object.entries(keyboardShortcuts)
+                    .map(([key, desc]) => `${key}: ${desc}`)
+                    .join('\n');
+                alert('Keyboard Shortcuts:\n\n' + shortcuts);
+            } else if (e.key === 'g' || e.key === 'G') {
+                // Toggle view
+                document.querySelectorAll('.view-btn').forEach((btn, idx) => {
+                    if ((idx === 0 && currentView === 'timeline') || (idx === 1 && currentView === 'grid')) {
+                        btn.click();
+                    }
+                });
+            } else if (e.key === '/') {
+                e.preventDefault();
+                searchBox.focus();
+            } else if (e.key === 'Escape') {
+                // Close modal
+                const modal = document.getElementById('modalOverlay');
+                if (modal && modal.classList.contains('active')) {
+                    modal.classList.remove('active');
+                }
+            }
+        });
+
+        // Scroll animations
+        const scrollElements = document.querySelectorAll('section');
+        scrollElements.forEach((el, index) => {
+            el.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
 </body>
-
 </html>
+<!-- Updated at Mon Dec  7 06:33:28 AM EST 2026 -->
