@@ -605,6 +605,12 @@
             background: rgba(250, 247, 243, 0.8);
         }
 
+        body.light-mode .timeline-content {
+            background: rgba(250, 247, 243, 0.95) !important;
+            color: var(--text-primary) !important;
+        }
+
+
         .project-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 12px 24px rgba(201, 169, 97, 0.15);
@@ -1653,7 +1659,7 @@
                 } else {
                     projectsGrid.style.display = 'none';
                     projectsTimeline.style.display = 'block';
-                    renderTimeline(currentFilter, searchBox.value, currentSort);
+                    renderTimeline(currentFilter, searchBox.value, 'date');
                 }
             });
         });
